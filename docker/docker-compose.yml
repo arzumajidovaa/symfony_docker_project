@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: symfony_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d
+      - C:/Projects/my_projects:/var/www/html
+    depends_on:
+      - php
+    networks:
+      - symfony_net
+
+  php:
+    image: php:8.2-fpm
+    container_name: symfony_php
+    volumes:
+      - C:/Projects/my_projects:/var/www/html
+    networks:
+      - symfony_net
+
+  postgres:
+    image: postgres:15
+    container_name: symfony_postgres
+    environment:
+      POSTGRES_DB: symfony_db
+      POSTGRES_USER: symfony_user
+      POSTGRES_PASSWORD: symfony_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - symfony_net
+
+volumes:
+  pgdata:
+
+networks:
+  symfony_net:

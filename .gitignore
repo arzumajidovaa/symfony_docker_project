@@ -1,0 +1,5 @@
+/app/var/
+/app/vendor/
+/docker/*.log
+/node_modules
+/.idea
